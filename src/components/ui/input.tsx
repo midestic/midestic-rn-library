@@ -19,6 +19,7 @@ export const Input = ({
   rightIcon,
   onLeftIconPress,
   onRightIconPress,
+  style,
   ...props
 }: InputProps) => {
   return (
@@ -39,11 +40,14 @@ export const Input = ({
           </Pressable>
         )}
 
-        <TextInput
-          className="h-full flex-1 px-[16px] font-sans text-[16px] text-title-light placeholder:text-[14px] focus:outline-none focus:ring-0"
-          placeholderTextColor="#999999"
-          {...props}
-        />
+        <View style={{ flex: 1, height: "100%", paddingHorizontal: 16 }}>
+          <TextInput
+            className="h-full w-full font-sans text-[16px] text-title-light placeholder:text-[14px] focus:outline-none focus:ring-0"
+            placeholderTextColor="#999999"
+            {...props}
+            style={[style, { padding: 0 }]}
+          />
+        </View>
 
         {rightIcon && (
           <Pressable

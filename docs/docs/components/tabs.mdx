@@ -42,6 +42,50 @@ function TabsExample() {
 
 Use `defaultValue` instead of `value` for uncontrolled selection. `TabsContent` only renders when its `value` matches the selected tab. All four components accept `className` for styling; the list and active trigger include basic default styles.
 
+## Tabs with icons and labels
+
+Put an icon and a text label together inside each `TabsTrigger`. With controlled tabs, you can also update their colors to reflect the selected tab.
+
+```tsx
+import { useState } from "react";
+import { Text } from "react-native";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ActiveHomeIcon, ProfileIcon } from "@/icons";
+
+function IconTabsExample() {
+  const [selectedTab, setSelectedTab] = useState("home");
+
+  return (
+    <Tabs value={selectedTab} onValueChange={setSelectedTab}>
+      <TabsList className="w-full justify-between gap-3 bg-transparent p-0">
+        <TabsTrigger
+          value="home"
+          className={`flex-1 flex-row gap-2 ${selectedTab === "home" ? "bg-[#4E1D6E]" : "bg-white"}`}
+        >
+          <ActiveHomeIcon color={selectedTab === "home" ? "#FFFFFF" : "#4E1D6E"} width={20} height={20} />
+          <Text style={{ color: selectedTab === "home" ? "#FFFFFF" : "#4E1D6E" }}>Home</Text>
+        </TabsTrigger>
+
+        <TabsTrigger
+          value="profile"
+          className={`flex-1 flex-row gap-2 ${selectedTab === "profile" ? "bg-[#4E1D6E]" : "bg-white"}`}
+        >
+          <ProfileIcon color={selectedTab === "profile" ? "#FFFFFF" : "#4E1D6E"} width={20} height={20} />
+          <Text style={{ color: selectedTab === "profile" ? "#FFFFFF" : "#4E1D6E" }}>Profile</Text>
+        </TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="home">
+        <Text>Home tab content.</Text>
+      </TabsContent>
+      <TabsContent value="profile">
+        <Text>Profile tab content.</Text>
+      </TabsContent>
+    </Tabs>
+  );
+}
+```
+
 | Component     | Purpose                                                                        |
 | ------------- | ------------------------------------------------------------------------------ |
 | `Tabs`        | Provides selection state; accepts `value`, `defaultValue`, and `onValueChange` |
