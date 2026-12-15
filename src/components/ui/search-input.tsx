@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
 import { Pressable, TextInput, View, type TextInputProps } from "react-native";
-import { LocationIcon } from "../../icons";
 
 export type SearchInputProps = TextInputProps & {
   leftIcon?: ReactNode;
@@ -51,8 +50,6 @@ export const SearchInput = ({
         className="h-full flex-1 font-sans text-[16px] text-title-light outline-none"
         placeholderTextColor="#999999"
       />
-
-      {focused && <LocationIcon />}
 
       {rightIcon && (
         <Pressable
