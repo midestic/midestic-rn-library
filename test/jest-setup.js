@@ -5,6 +5,11 @@ jest.mock("react-native-safe-area-context", () => {
   return { __esModule: true, ...mock.default };
 });
 
+jest.mock("react-native-keyboard-controller", () => {
+  const { ScrollView } = require("react-native");
+  return { KeyboardAwareScrollView: ScrollView };
+});
+
 // react-native-reanimated needs native modules that do not exist in the Jest
 // environment, so we swap in a tiny JS implementation of the API this library uses.
 jest.mock("react-native-reanimated", () => {

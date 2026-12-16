@@ -10,6 +10,7 @@ const nativePackages = new Set([
   "react-native-svg",
   "react-native-safe-area-context",
   "react-native-gesture-handler",
+  "react-native-keyboard-controller",
   "react-native-reanimated",
 ]);
 const corePackages = new Set(["react", "react-native"]);
@@ -240,6 +241,10 @@ function addComponents(args, cwd) {
     const result = collectFiles(component);
     for (const file of result.files) files.add(file);
     for (const dependency of result.packages) packages.add(dependency);
+  }
+
+  if (packages.has("react-native-keyboard-controller")) {
+    packages.add("react-native-reanimated");
   }
 
   const installed = installedPackages(cwd);

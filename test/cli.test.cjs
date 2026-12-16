@@ -117,6 +117,19 @@ test("add draggable-drawer copies its files and reports gesture dependencies", (
   });
 });
 
+test("add themed-scrollview reports keyboard controller and safe area dependencies", () => {
+  withTempDirectory((directory) => {
+    const result = runCli(["add", "themed-scrollview"], directory);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(fs.existsSync(path.join(directory, "src/components/ui/themed-scrollview.tsx")), true);
+    assert.match(result.stdout, /react-native-keyboard-controller/);
+    assert.match(result.stdout, /react-native-safe-area-context/);
+    assert.match(result.stdout, /react-native-reanimated/);
+    assert.match(result.stdout, /npx expo install .*react-native-keyboard-controller/);
+  });
+});
+
 test("init creates a local preset without changing an existing preset", () => {
   withTempDirectory((directory) => {
     const initialized = runCli(["init"], directory);

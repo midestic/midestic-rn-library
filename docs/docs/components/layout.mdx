@@ -50,7 +50,9 @@ npx midestic-rn-library add my-text
 
 ## ThemedScrollView
 
-Scroll container with optional safe areas and pull to refresh.
+Scroll container with optional safe-area padding, pull to refresh, and automatic
+scrolling to focused inputs. It uses `react-native-safe-area-context`; the
+keyboard-aware mode also uses `react-native-keyboard-controller`.
 
 ```bash
 npx midestic-rn-library add themed-scrollview
@@ -59,6 +61,7 @@ npx midestic-rn-library add themed-scrollview
 ```tsx
 <ThemedScrollView
   safeTop
+  scrollFocusedInputIntoView
   refreshing={refreshing}
   onRefresh={async () => {
     await reload();
@@ -70,13 +73,27 @@ npx midestic-rn-library add themed-scrollview
 </ThemedScrollView>
 ```
 
-| Prop                              | Type                             | Description                        |
-| --------------------------------- | -------------------------------- | ---------------------------------- |
-| `safe` / `safeTop` / `safeBottom` | `boolean`                        | Safe-area padding on the container |
-| `refreshing`                      | `boolean`                        | Controlled pull-to-refresh spinner |
-| `onRefresh`                       | `() => Promise<unknown> \| void` | Called on pull to refresh          |
-| `className`                       | `string`                         | Classes on the scroll view         |
-| `contentContainerClassName`       | `string`                         | Classes on the content container   |
+| Prop                         | Type                             | Default | Description                                     |
+| ---------------------------- | -------------------------------- | ------- | ----------------------------------------------- |
+| `safe`                       | `boolean`                        | `false` | Apply top and bottom safe-area padding          |
+| `safeTop`                    | `boolean`                        | `false` | Apply top safe-area padding                     |
+| `safeBottom`                 | `boolean`                        | `false` | Apply bottom safe-area padding                  |
+| `transparent`                | `boolean`                        | `false` | Use a transparent background instead of white   |
+| `scrollFocusedInputIntoView` | `boolean`                        | `false` | Use keyboard-aware scrolling for focused inputs |
+| `refreshing`                 | `boolean`                        | —       | Control the pull-to-refresh spinner             |
+| `onRefresh`                  | `() => Promise<unknown> \| void` | —       | Called on pull to refresh                       |
+| `className`                  | `string`                         | `""`    | Classes on the scroll view                      |
+| `contentContainerClassName`  | `string`                         | `""`    | Classes on the content container                |
+
+`ThemedScrollView` also accepts React Native `ScrollViewProps`. When
+`scrollFocusedInputIntoView` is enabled, it uses a bottom offset of 40. If you
+do not pass `refreshing`, the refresh spinner stays active until `onRefresh`
+finishes; pass `refreshControl` to provide your own refresh control.
+
+The CLI reports missing package requirements when you add the component. In
+Expo, install native packages using `npx expo install` with the package names it
+reports. See the [keyboard controller installation guide](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/installation)
+for native setup details.
 
 ## SafeTopView
 

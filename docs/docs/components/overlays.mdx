@@ -35,19 +35,32 @@ npx midestic-rn-library add modal
 
 ## Drawer
 
-Bottom sheet version of `Modal` with the same prop set.
+A bottom-anchored sheet presented in a modal. Set `avoidKeyboard` to move the
+sheet out of the way of the keyboard (`padding` on iOS, `height` on Android).
 
 ```bash
 npx midestic-rn-library add drawer
 ```
 
 ```tsx
-<Drawer visible={visible} onClose={() => setVisible(false)} title="Filters">
+<Drawer visible={visible} onClose={() => setVisible(false)} title="Filters" avoidKeyboard>
   <View className="gap-[8px] px-[16px] pb-[24px]">
     <ThemedText>Only rides with AC</ThemedText>
   </View>
 </Drawer>
 ```
+
+| Prop                   | Type         | Default | Description                                           |
+| ---------------------- | ------------ | ------- | ----------------------------------------------------- |
+| `visible`              | `boolean`    | -       | Show or hide the drawer                               |
+| `onClose`              | `() => void` | -       | Called by the close button, backdrop, or Android back |
+| `children`             | `ReactNode`  | -       | Drawer content                                        |
+| `title`                | `string`     | -       | Optional header text                                  |
+| `showCloseButton`      | `boolean`    | `true`  | Render the header close button                        |
+| `closeOnBackdropPress` | `boolean`    | `true`  | Close when the backdrop is pressed                    |
+| `avoidKeyboard`        | `boolean`    | `false` | Adjust the drawer when the keyboard appears           |
+| `className`            | `string`     | `""`    | Classes on the drawer sheet                           |
+| `contentClassName`     | `string`     | `""`    | Classes on the content container                      |
 
 ## DraggableDrawer
 
